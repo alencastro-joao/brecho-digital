@@ -158,6 +158,33 @@ export function caberNoQueTem(livres) {
   return true;
 }
 
+// O post-it de jogo no mural (João, 14/12/2026): a meta é no máximo o que a
+// pessoa tem livre agora; com menos de MURAL.jogos.minimo livres, o jogo não
+// aparece (troca por outro que tenha, ou some até a próxima volta).
+export function ajustarAoQueTem(livres, agora = Date.now()) {
+  const mu = mural();
+  const j = mu.jogo;
+  if (!j || j.feito > 0) return false;
+  const min = MURAL.jogos.minimo ?? 5;
+  const da = (k) => (livres[k] ?? 0) >= min;
+  let novo = j;
+  if (!da(j.jogo)) {
+    const outros = JOGOS_ATIVOS.filter(da);
+    if (!outros.length) {
+      mu.jogo = null;
+      mu.jogoVolta = agora + MURAL.jogos.esperaHoras * HORA;
+      db.salvar();
+      return true;
+    }
+    novo = novoJogo(outros);
+  }
+  const meta = Math.min(novo.meta, livres[novo.jogo]);
+  if (novo === j && meta === j.meta) return false;
+  mu.jogo = { ...novo, meta, fichas: fichasDoJogo(novo.jogo, meta) };
+  db.salvar();
+  return true;
+}
+
 // --- Estado ----------------------------------------------------------------
 function mural() {
   if (!db.state.mural) {
