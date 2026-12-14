@@ -88,6 +88,7 @@ export async function aoEntrarNasAjudas() {
     return;
   }
   // A meta da missão desce até o que dá para fazer hoje (ou troca de jogo).
+  livresCache = null;
   if (caberNoQueTem(ajudasLivres()) && missaoDeJogo()?.jogo !== jogo) return aoEntrarNasAjudas();
   if (jogo) proxima();
 }
@@ -142,6 +143,21 @@ function ajudasLivres() {
     const cota = Math.max(0, (estado[j].limite ?? Infinity) - (estado[j].feitas ?? 0));
     livres[j] = Math.min(n, j === 'preencher' ? cota * 3 : cota);
   }
+  return livres;
+}
+
+// Para o mural (João, 14/12/2026): quantas ajudas a pessoa tem livres agora em
+// cada jogo, lendo o servidor. Guarda 1 min para não chamar a cada render.
+let livresCache = null;
+export async function ajudasLivresAgora() {
+  if (livresCache && Date.now() - livresCache.em < 60000) return livresCache.livres;
+  const r = await chamar('/api/ajudas');
+  // Conta com os dados novos sem bagunçar o jogo que estiver aberto.
+  const salvo = { estado, itens, faltam, votar };
+  estado = r.jogos; itens = r.itens || []; faltam = r.faltam || {}; votar = new Set(r.votar || []);
+  const livres = ajudasLivres();
+  ({ estado, itens, faltam, votar } = salvo);
+  livresCache = { em: Date.now(), livres };
   return livres;
 }
 

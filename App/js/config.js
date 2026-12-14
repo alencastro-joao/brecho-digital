@@ -1134,6 +1134,7 @@ export const MURAL = {
   jogos: {
     esperaHoras: 1,   // era 2; João pediu de 1 em 1 hora (05/11/2026)
     extra: 1,
+    minimo: 5,        // menos que isso livre, a ajudinha não aparece no mural (João, 14/12/2026)
     // peso: chance relativa de a missão de jogo ser esse jogo. O Avaliar é o último
     // passo e não é preciso para postar a roupa (João, 04/11/2026): aparece pouco.
     avaliar:   { metas: [15, 30, 45], cada: 15, fichas: 1, peso: 1 },

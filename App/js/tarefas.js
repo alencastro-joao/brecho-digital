@@ -30,7 +30,7 @@ import { tocar } from './sons.js';
 import * as mural from './mural.js';
 import { abrirMinhasTrocas } from './trocas.js';
 import { nomeDoEvento, bauDoEvento } from './eventos.js';
-import { JOGO } from './ajudas.js';
+import { JOGO, ajudasLivresAgora } from './ajudas.js';
 
 export function montarTarefas() {
   // Missão fecha em qualquer tela: resgatar na vitrine, salvar um look,
@@ -247,6 +247,10 @@ function renderMural() {
   const papeis = [];
   const sons = new Set();
 
+  // A meta do post-it de jogo acompanha o que a pessoa tem livre (lido do servidor).
+  if (jogo && jogo.feito === 0) {
+    ajudasLivresAgora().then(l => { if (mural.ajustarAoQueTem(l) && viewAtual() === 'tarefas') renderTarefas(); }).catch(() => {});
+  }
   if (jogo) {
     const j = JOGO[jogo.jogo];
     papeis.push(papel({
