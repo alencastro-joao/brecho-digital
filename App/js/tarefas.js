@@ -439,7 +439,7 @@ function pedido(m, atual, { resgatada, fichas, resgatar }) {
   const tela = !ok ? TELA_DO_EVENTO[m.evento] : null;
   return el('div', {
     class: 'tf-item' + (ok && resgatada ? ' ok' : '') + (tela ? ' abre' : ''),
-    onclick: tela ? () => irPara(tela) : null,
+    onclick: tela ? () => irParaMissao(tela) : null,
   },
     el('span', { class: 'tf-ico' }, ico(ok && resgatada ? 'ok' : (ICONE[m.evento] || 'estrela'))),
     el('div', { class: 'tf-info' },
