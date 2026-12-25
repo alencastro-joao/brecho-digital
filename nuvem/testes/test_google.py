@@ -126,9 +126,11 @@ class TestGoogle(Base):
         self.assertTrue(eu['emailConfirmado'])
         # E-mail não confirmado antes: a sessão aberta antes do Google cai.
         self.assertIsNone(contas.usuario_da_sessao(velha))
-        # A senha continua valendo.
-        self.assertEqual(contas.autenticar('pessoa@gmail.com', 'senha-boa-123', '1.1.1.1')['id'],
-                         antes['id'])
+        # A senha foi escolhida sem provar o e-mail: quem cadastrou pode não
+        # ser a dona do Gmail. Ela para de valer; a conta entra pelo Google.
+        with self.assertRaises(contas.ErroDeConta) as erro:
+            contas.autenticar('pessoa@gmail.com', 'senha-boa-123', '1.1.1.1')
+        self.assertIn('Google', str(erro.exception))
 
     def test_state_de_outro_navegador_nao_entra(self):
         state, nonce, _ = self.entrar()
@@ -167,6 +169,27 @@ class TestGoogle(Base):
         usuario, nova = contas.entrar_com_google('2222', 'jo@gmail.com', '')
         self.assertTrue(nova)
         self.assertTrue(usuario['handle'].startswith('@pessoa'))
+
+
+class Pedido(unittest.TestCase):
+    """Partes do `app.Pedido` que a revisão de segurança conferiu."""
+
+    def pedido(self, corpo='', xff='', fonte='1.2.3.4'):
+        return app.Pedido({'rawPath': '/api/x', 'body': corpo,
+                           'requestContext': {'http': {'method': 'POST', 'sourceIp': fonte}},
+                           'headers': {'x-forwarded-for': xff} if xff else {}})
+
+    def test_corpo_recusa_numero_que_o_navegador_nao_le(self):
+        for ruim in ('{"w": NaN}', '{"w": Infinity}', '{"w": -Infinity}', '{"w": 1e999}'):
+            with self.assertRaises(ValueError, msg=ruim):
+                self.pedido(ruim).corpo(1000)
+        self.assertEqual(self.pedido('{"w": 1.5, "n": 3}').corpo(1000), {'w': 1.5, 'n': 3})
+
+    def test_ip_sem_o_do_cloudfront_no_fim(self):
+        # A Function URL pôs o IP de quem conectou (o CloudFront) no fim.
+        self.assertEqual(self.pedido(xff='6.6.6.6, 9.9.9.9, 1.2.3.4').origem, '9.9.9.9')
+        # Sem ele no fim, o último é o que o CloudFront escreveu.
+        self.assertEqual(self.pedido(xff='6.6.6.6, 9.9.9.9').origem, '9.9.9.9')
 
 
 if __name__ == '__main__':

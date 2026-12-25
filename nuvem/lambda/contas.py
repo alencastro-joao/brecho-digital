@@ -369,15 +369,19 @@ def entrar_com_google(sub, email, nome=None, origem=''):
 def _ligar_google(usuario_id, sub):
     """Liga a conta Google a uma conta que já existia. O Google acabou de
     provar que a pessoa é dona do e-mail, então ele fica confirmado. Se ainda
-    não estava, a senha foi escolhida por quem cadastrou sem provar o e-mail:
-    as sessões abertas antes caem (sobe o `versao_senha`)."""
+    não estava, a senha foi escolhida por quem cadastrou sem provar o e-mail,
+    e pode ser de outra pessoa: alguém cadastra o e-mail da vítima com uma
+    senha que só ele sabe e espera a vítima entrar pelo Google. Por isso a
+    senha deixa de valer (a conta passa a entrar só pelo Google) e as sessões
+    abertas antes caem (sobe o `versao_senha`)."""
     item = _pegar('USER#' + usuario_id)
     if not item:
         raise ErroDeConta('Não consegui entrar. Tente de novo.', 500)
     mudanca = 'SET google = :sub, email_confirmado = :sim, ultimo_acesso = :quando'
     valores = {':sub': {'S': sub}, ':sim': {'BOOL': True}, ':quando': {'S': iso(agora())}}
     if not item.get('email_confirmado'):
-        mudanca += ', versao_senha = :versao'
+        mudanca += ', versao_senha = :versao, senha = :vazia'
+        valores[':vazia'] = {'S': ''}
         valores[':versao'] = {'N': str(int(item.get('versao_senha') or 1) + 1)}
     falhou = _transacao([
         {'Put': dict(_put({'pk': 'GOOGLE#' + sub, 'uid': usuario_id}),
@@ -448,6 +452,9 @@ def autenticar(email, senha, origem=''):
                                   item['senha'] if item else picar_senha('x'))
     if not item or not ok:
         _errou(chave)
+        if item and not item.get('senha') and item.get('google'):
+            # O cadastro já diz que o e-mail existe; aqui só explica o caminho.
+            raise ErroDeConta('Essa conta entra pelo botão do Google.', 401)
         raise ErroDeConta('E-mail ou senha incorretos.', 401)
 
     mudanca = 'SET ultimo_acesso = :quando'

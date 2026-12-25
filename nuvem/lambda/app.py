@@ -64,6 +64,7 @@ inventado fica antes, e nunca no lugar que a gente lê.
 """
 
 import json
+import math
 import os
 import re
 import secrets
@@ -154,7 +155,21 @@ class Pedido:
             bruto = b64.b64decode(bruto).decode('utf-8')
         if not bruto or len(bruto) > limite:
             raise Limite('corpo vazio ou grande demais')
-        return json.loads(bruto)
+        # O json do Python aceita NaN, Infinity e 1e999 (vira infinito), que o
+        # JSON.parse do navegador recusa: gravado numa ficha da esteira ou no
+        # acervo.json, um número desses quebrava a tela de todo mundo.
+        return json.loads(bruto, parse_constant=_sem_numero, parse_float=_numero_finito)
+
+
+def _sem_numero(nome):
+    raise ValueError('número inválido: %s' % nome)
+
+
+def _numero_finito(texto):
+    valor = float(texto)
+    if not math.isfinite(valor):
+        raise ValueError('número inválido')
+    return valor
 
 
 class Limite(Exception):
