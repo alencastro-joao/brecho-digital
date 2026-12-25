@@ -119,6 +119,15 @@ class Troca(Base):
         bone = self.dar(self.ana, 'bone')
         self.assertEqual(self.propor(self.ana, self.bia, 'jaqueta', [bone])['estado'], 'aberta')
 
+    def test_nivel_publicado_vai_no_cartao(self):
+        pessoas.atualizar_perfil(self.bia['id'], {'nivel': 7})
+        self.assertEqual(pessoas.perfil_de(self.ana['id'], self.bia['id'], completo=False)['nivel'], 7)
+        amigos = pessoas.social(self.ana['id'])['seguindo']
+        self.assertEqual([c.get('nivel') for c in amigos if c['id'] == self.bia['id']], [7])
+        # Nível que não é número não entra.
+        pessoas.atualizar_perfil(self.bia['id'], {'nivel': '9'})
+        self.assertNotIn('nivel', pessoas.perfil_de(self.ana['id'], self.bia['id'], completo=False))
+
     def test_so_entre_amigas(self):
         cris = self.conta('cris')
         pessoas.seguir(cris['id'], self.bia['id'], True)      # só um lado segue

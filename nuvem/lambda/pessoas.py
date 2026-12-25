@@ -74,6 +74,7 @@ PECAS_POR_OBRA = 40
 OBRAS_MAX = 40          # todos os looks e colagens da página (os mais novos)
 GUARDA_ROUPA_MAX = 600  # o guarda-roupa inteiro, que a página abre num botão
 WISHLIST_MAX = 200
+NIVEL_MAX = 999
 # A cor favorita (Personagem › Cor favorita): uma das cores com coleção
 # (COLECOES_DE_COR em js/config.js). Fora da lista não entra.
 CORES_FAVORITAS = {'Preto', 'Branco', 'Cinza', 'Bege', 'Marrom', 'Vermelho', 'Rosa',
@@ -116,6 +117,11 @@ def _cartao(item, eu=None):
         'seguidores': len(item.get('seguidores') or ()),
         'seguindo': len(item.get('seguindo') or ()),
     }
+    # O nível que a pessoa publicou: é o que diz se ela já pode trocar peças
+    # (a missão de troca só aparece para quem tem um amigo que pode).
+    # O DynamoDB devolve número como Decimal.
+    if perfil.get('nivel') is not None:
+        cartao['nivel'] = int(perfil['nivel'])
     if eu is not None:
         cartao['voceSegue'] = item['id'] in (eu.get('seguindo') or ())
         cartao['segueVoce'] = item['id'] in (eu.get('seguidores') or ())
@@ -364,6 +370,9 @@ def limpar_perfil(corpo, eu_id=None):
             perfil['raridades'] = letras
     if 'wishlist' in corpo:
         perfil['wishlist'] = _ids(corpo.get('wishlist'), WISHLIST_MAX)
+    nivel = corpo.get('nivel')
+    if isinstance(nivel, int) and not isinstance(nivel, bool):
+        perfil['nivel'] = max(1, min(nivel, NIVEL_MAX))
     return perfil
 
 

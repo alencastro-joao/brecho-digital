@@ -23,7 +23,7 @@
 //
 // Nada aqui é chamado no carregamento do módulo — só em tempo de execução.
 
-import { PERFIS_MOCK } from './config.js';
+import { PERFIS_MOCK, TROCAS } from './config.js';
 import { buscar } from './prepedidos.js';
 import * as db from './db.js';
 import { LIMITE_FAVORITOS } from './favoritos.js';
@@ -73,6 +73,8 @@ function paraPerfil(c) {
     nSeguindo: c.seguindo,
     voceSegue: Boolean(c.voceSegue),
     segueVoce: Boolean(c.segueVoce),
+    // O nível que a pessoa publicou (undefined: versão antiga do app, não sei).
+    nivel: c.nivel,
     // Só a página completa traz estes; undefined quer dizer "não sei" (ou
     // versão antiga do app, que não manda).
     favoritos: c.favoritos,
@@ -144,6 +146,17 @@ let ultimosSeguidores = null;
 export const quantosMeSeguem = () => ultimosSeguidores?.length ?? 0;
 // E quem são (os ids; os cartões ficam guardados, ver `guardar`).
 export const quemMeSegue = () => ultimosSeguidores ?? [];
+
+// Tem um amigo (segue e é seguido, conta real) que já chegou no nível da
+// troca? Sem isso a missão de troca não aparece (mural.js). Quem não publicou
+// o nível (versão antiga do app) não conta: não dá para saber se pode.
+// null: ainda não li quem me segue (o boot), então não sei.
+export function temAmigoParaTrocar() {
+  if (!ultimosSeguidores) return null;
+  const seguem = new Set(quemMeSegue());
+  return (db.state.usuario?.seguindo || []).some(id =>
+    seguem.has(id) && (perfilDe(id)?.nivel ?? 0) >= TROCAS.nivel);
+}
 
 export function aoLerSeguidores(fn) {
   leitoresDeSeguidores.add(fn);
@@ -265,6 +278,8 @@ const fotoDoPerfil = () => ({
   // suas peças servem para trocar (só da mesma raridade).
   raridades: minhasRoupas().map(p => (db.pecaDoInventario(p.id)?.raridade || 'common')[0]).join(''),
   wishlist: [...(db.state.wishlist || [])],
+  // O nível vai junto para os amigos saberem se você já pode trocar peças.
+  nivel: db.nivel(),
 });
 
 // A foto com cada miniatura trocada pela impressão: é o que diz se algo mudou

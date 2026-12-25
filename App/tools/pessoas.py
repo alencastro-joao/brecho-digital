@@ -37,6 +37,7 @@ PECAS_POR_OBRA = 40
 OBRAS_MAX = 40
 GUARDA_ROUPA_MAX = 600
 WISHLIST_MAX = 200
+NIVEL_MAX = 999
 # A cor favorita (Personagem › Cor favorita): uma das cores com coleção
 # (COLECOES_DE_COR em js/config.js). Fora da lista não entra.
 CORES_FAVORITAS = {'Preto', 'Branco', 'Cinza', 'Bege', 'Marrom', 'Vermelho', 'Rosa',
@@ -97,6 +98,9 @@ def _cartao(con, linha, eu_id=None):
         'seguidores': conta('SELECT COUNT(*) FROM segue WHERE para=?', uid),
         'seguindo': conta('SELECT COUNT(*) FROM segue WHERE de=?', uid),
     }
+    # O nível publicado (ver nuvem/lambda/pessoas.py).
+    if isinstance(perfil.get('nivel'), int):
+        cartao['nivel'] = perfil['nivel']
     if eu_id is not None:
         cartao['voceSegue'] = bool(conta(
             'SELECT COUNT(*) FROM segue WHERE de=? AND para=?', eu_id, uid))
@@ -306,6 +310,9 @@ def limpar_perfil(corpo, eu_id=None):
             perfil['raridades'] = letras
     if 'wishlist' in corpo:
         perfil['wishlist'] = _ids(corpo.get('wishlist'), WISHLIST_MAX)
+    nivel = corpo.get('nivel')
+    if isinstance(nivel, int) and not isinstance(nivel, bool):
+        perfil['nivel'] = max(1, min(nivel, NIVEL_MAX))
     return perfil
 
 
