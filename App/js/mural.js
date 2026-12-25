@@ -13,6 +13,7 @@
 import { MURAL, BAUS, TROCAS, migrarCategoria } from './config.js';
 import { catalogo, itensDaLoja, item as pecaDoCatalogo } from './catalog.js';
 import * as db from './db.js';
+import { temAmigoParaTrocar } from './pessoas.js';
 import { postitDoEvento, postitGarantido, contarNoPostit, premiarPostit, textoDoPostit, modeloDoEvento } from './eventos.js';
 
 const HORA = 3600e3;
@@ -104,6 +105,14 @@ function alvoPara(md) {
   return alvo;
 }
 
+// A missão de troca só sai para quem já pode trocar e tem um amigo que também
+// pode (chegou no nível da troca); senão seria um post-it impossível.
+const podeTerMissaoDeTroca = () => db.nivel() >= TROCAS.nivel && temAmigoParaTrocar() === true;
+// Já se sabe que não dá (leu os amigos e nenhum pode, ou desfez a amizade):
+// o post-it de troca que já estava no mural e não foi feito sai.
+const semComQuemTrocar = () => db.nivel() < TROCAS.nivel || temAmigoParaTrocar() === false;
+const ehDeTroca = (m) => !m.evento && MURAL.missoes.find(md => md.id === m.id)?.evento === 'trocar';
+
 function novaMissao(chegou, ocupadas) {
   // Data comemorativa: às vezes o post-it é do evento (eventos.js).
   const doEvento = postitDoEvento(ocupadas);
@@ -114,7 +123,7 @@ function novaMissao(chegou, ocupadas) {
   const nivel = porChance(Object.fromEntries(Object.entries(MURAL.niveis).map(([k, n]) => [k, n.chance])));
   // Sem repetir o que já está no mural (mesmo modelo e mesmo alvo).
   for (let tentativa = 0; tentativa < 12; tentativa++) {
-    const md = umDe(MURAL.missoes.filter(m => m.nivel === nivel && (m.evento !== 'trocar' || db.nivel() >= TROCAS.nivel)));
+    const md = umDe(MURAL.missoes.filter(m => m.nivel === nivel && (m.evento !== 'trocar' || podeTerMissaoDeTroca())));
     const alvo = alvoPara(md);
     if (!alvo) continue;
     const chave = md.id + JSON.stringify(alvo);
@@ -207,6 +216,7 @@ export function atualizar(agora = Date.now()) {
   const antes = mu.missoes.length;
   mu.missoes = mu.missoes.filter(m => m.vence > agora || (completa(m) && !m.pega));
   mu.missoes = mu.missoes.filter(m => !m.pega);
+  if (semComQuemTrocar()) mu.missoes = mu.missoes.filter(m => completa(m) || !ehDeTroca(m));
   if (mu.missoes.length !== antes) mudou = true;
   if (!catalogo.itens.length) return mudou;          // sem acervo ainda não dá para sortear alvo
   // Quem ficou dias fora não vê a fila inteira: só chega o que ainda não venceu.
