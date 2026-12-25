@@ -11,7 +11,9 @@
   background: var(--branco); border: 1px solid var(--linha); border-radius: 16px;
   transition: border-color .15s, transform .15s;
 }
-.up-peca:hover { border-color: var(--tinta); transform: translateY(-2px); }
+@media (hover: hover) {
+  .up-peca:hover { border-color: var(--tinta); transform: translateY(-2px); }
+}
 .up-peca .peca-caixa { inset: 13px; }
 
 /* Conta real que já segue você: fato, não sorteio (ver usuario.js). */
@@ -25,7 +27,9 @@
 .up-post-caixa { width: min(440px, 100%); }
 .up-post-corpo { overflow-y: auto; padding: 16px 20px 20px; }
 .up-post-corpo .post { margin: 0; }
-.up-post-corpo .post:hover .post-thumb { transform: none; }
+@media (hover: hover) {
+  .up-post-corpo .post:hover .post-thumb { transform: none; }
+}
 
 /* Um look ou colagem favorito aberto grande: a miniatura e as peças dele. */
 .up-obra-foto {

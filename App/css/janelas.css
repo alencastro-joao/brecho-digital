@@ -80,8 +80,10 @@ html body :is(.modal-rodape, .pergunta-botoes, .bau-palco) .btn-ghost:not(.ativo
   background: var(--perola); border: 2px solid var(--wii-borda); color: var(--tinta);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-html body :is(.modal-rodape, .pergunta-botoes, .bau-palco) .btn-ghost:not(.ativo, .destaque, .danger, .mp-apagar):hover:not(:disabled) {
+@media (hover: hover) {
+  html body :is(.modal-rodape, .pergunta-botoes, .bau-palco) .btn-ghost:not(.ativo, .destaque, .danger, .mp-apagar):hover:not(:disabled) {
   border-color: var(--wii);
+}
 }
 html body :is(.modal-rodape, .pergunta-botoes, .bau-palco) .btn-dark {
   border-width: 2px;
@@ -110,7 +112,9 @@ html body .pergunta-caixa {
 .pergunta-botoes { display: flex; gap: 10px; margin-top: 18px; }
 .pergunta-botoes > button { flex: 1; width: auto; margin: 0; padding: 11px 14px; }
 html body .pergunta-botoes .btn-dark.perigo { background-color: #c0392b; border-color: #a52f23; }
-html body .pergunta-botoes .btn-dark.perigo:hover { background-color: #a52f23; }
+@media (hover: hover) {
+  html body .pergunta-botoes .btn-dark.perigo:hover { background-color: #a52f23; }
+}
 
 /* ------------------- Janela dos resgates (contador da loja) --------------- */
 .picks-badge[role="button"] { cursor: pointer; }
@@ -141,7 +145,9 @@ html body .avisos-btn {
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau), var(--sombra);
 }
 html body .avisos-btn { background: var(--perola); }
-html body .avisos-btn:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  html body .avisos-btn:hover { border-color: var(--wii); }
+}
 html body .avisos-btn[aria-expanded="true"] {
   border-color: var(--wii);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau), 0 0 0 3px var(--wii-brilho);
@@ -168,9 +174,13 @@ html body .aviso {
   background: var(--perola); border: 2px solid var(--wii-borda);
   box-shadow: inset 0 -2px 0 var(--perola-bloco);
 }
-html body .aviso:hover { background: var(--perola); border-color: var(--wii); }
-html body .aviso.novo,
-html body .aviso.novo:hover { background: var(--perola); border-color: var(--wii); box-shadow: inset 0 -2px 0 var(--perola-bloco), 0 0 0 2px var(--wii-brilho); }
+@media (hover: hover) {
+  html body .aviso:hover { background: var(--perola); border-color: var(--wii); }
+}
+html body .aviso.novo { background: var(--perola); border-color: var(--wii); box-shadow: inset 0 -2px 0 var(--perola-bloco), 0 0 0 2px var(--wii-brilho); }
+@media (hover: hover) {
+  html body .aviso.novo:hover { background: var(--perola); border-color: var(--wii); box-shadow: inset 0 -2px 0 var(--perola-bloco), 0 0 0 2px var(--wii-brilho); }
+}
 html body .aviso.novo .aviso-texto small { color: var(--tinta); }
 html body .aviso-icone {
   border: 2px solid rgba(255, 255, 255, .8);
@@ -185,7 +195,9 @@ html body :is(.menu-compartilhar, #ficha-peca) {
   box-shadow: inset 0 1px 0 #fff, inset 0 -4px 0 var(--perola-degrau),
     0 16px 40px rgba(30, 50, 65, .22);
 }
-html body .menu-item:hover { background: var(--perola); box-shadow: inset 0 0 0 2px var(--wii-borda); }
+@media (hover: hover) {
+  html body .menu-item:hover { background: var(--perola); box-shadow: inset 0 0 0 2px var(--wii-borda); }
+}
 html body .menu-item.perigo { border-top: 2px solid var(--wii-borda); }
 
 /* Salvar é sempre verde, Publicar laranja-amarelado e Compartilhar azul, em
@@ -205,9 +217,11 @@ html:root body :is(#btn-compartilhar, #bd-compartilhar)[id] {
   background: var(--brilho-topo), #d6e6fa; border-color: #4a86d4; color: #1d4f94;
   box-shadow: inset 0 -3px 0 rgba(29, 79, 148, .14);
 }
-html:root body :is(#btn-salvar, #bd-salvar, #pg-salvar, #mp-salvar, #btn-publicar, #bd-publicar,
+@media (hover: hover) {
+  html:root body :is(#btn-salvar, #bd-salvar, #pg-salvar, #mp-salvar, #btn-publicar, #bd-publicar,
   #btn-compartilhar, #bd-compartilhar)[id]:hover:not(:disabled) {
   filter: brightness(.97) saturate(1.15);
+}
 }
 
 .instalar-cartao { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }

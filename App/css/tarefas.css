@@ -49,7 +49,9 @@
   border: 2px solid var(--bb); border-radius: 16px; background: var(--perola);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--pb);
 }
-.tf-troca.pronto:hover { transform: translateY(-1px); }
+@media (hover: hover) {
+  .tf-troca.pronto:hover { transform: translateY(-1px); }
+}
 .tf-troca:disabled { opacity: .55; }
 .tf-troca-ico {
   width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px;
@@ -154,7 +156,9 @@
   background: var(--premio-fundo); color: var(--tinta); font-size: 13px; font-weight: 700;
   box-shadow: 0 0 0 0 color-mix(in srgb, var(--premio) 50%, transparent); animation: premio 1.8s ease-in-out infinite;
 }
-.btn-premio:hover { background: var(--premio-borda); }
+@media (hover: hover) {
+  .btn-premio:hover { background: var(--premio-borda); }
+}
 @keyframes premio { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--premio) 18%, transparent); } }
 @media (prefers-reduced-motion: reduce) { :is(.btn-premio, .tf-bau.pronto, .tf-fichas.pronto) { animation: none; } }
 .tf-painel .btn-premio {
@@ -329,7 +333,9 @@
   background: var(--perola); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-bloco);
   font-size: 12.5px; font-weight: 700; color: var(--tinta);
 }
-.bs-voltar:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .bs-voltar:hover { border-color: var(--wii); }
+}
 .bs-head { display: flex; align-items: baseline; gap: 12px; }
 .bs-head h1 { font-size: 24px; letter-spacing: -.5px; }
 .bs-head small { font-size: 12px; font-weight: 700; color: var(--tinta-suave); }
@@ -415,7 +421,9 @@
   box-shadow: 0 1px 0 rgba(0, 0, 0, .08), 0 8px 14px -6px rgba(80, 60, 30, .35);
 }
 .tf-papel.abre { cursor: pointer; transition: transform .2s; }
-.tf-papel.abre:hover { transform: rotate(var(--rot)) translateY(-3px); }
+@media (hover: hover) {
+  .tf-papel.abre:hover { transform: rotate(var(--rot)) translateY(-3px); }
+}
 .tf-papel > b { flex: 1; font-size: 14px; line-height: 1.25; }
 .tf-alfinete {
   position: absolute; top: -7px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;

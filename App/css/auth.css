@@ -64,7 +64,9 @@
   font-size: .88rem; font-weight: 700;
   transition: background .15s, color .15s;
 }
-.auth-aba:hover { color: var(--tinta); }
+@media (hover: hover) {
+  .auth-aba:hover { color: var(--tinta); }
+}
 .auth-aba.ativa {
   background: var(--wii) var(--brilho-topo); border-color: var(--wii); color: #fff;
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14);
@@ -144,7 +146,9 @@
   font-size: .95rem; font-weight: 600;
   text-decoration: none;
 }
-.auth-google-btn:hover { border-color: var(--tinta-suave); }
+@media (hover: hover) {
+  .auth-google-btn:hover { border-color: var(--tinta-suave); }
+}
 
 /* Enquanto o pedido está no ar: o botão vira texto e para de aceitar clique
    (senão dois Enter viram duas contas). */

@@ -30,7 +30,9 @@
   padding: 0; border: 0; background: none;
 }
 button.pf-foto { cursor: pointer; transition: transform .15s; }
-button.pf-foto:hover { transform: scale(1.02); }
+@media (hover: hover) {
+  button.pf-foto:hover { transform: scale(1.02); }
+}
 .pf-foto .cabecinha { display: block; }
 .pf-nivel {
   position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%);
@@ -54,7 +56,10 @@ button.pf-foto:hover { transform: scale(1.02); }
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
   font-size: 19px; color: var(--tinta);
 }
-.pf-icone:hover, .pf-icone[aria-expanded="true"] { border-color: var(--wii); }
+.pf-icone[aria-expanded="true"] { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-icone:hover { border-color: var(--wii); }
+}
 
 .pf-config { position: relative; flex: none; }
 .pf-menu {
@@ -71,7 +76,9 @@ button.pf-foto:hover { transform: scale(1.02); }
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
   font-size: 13.5px; font-weight: 600; color: var(--tinta);
 }
-.pf-menu button:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-menu button:hover { border-color: var(--wii); }
+}
 .pf-menu .ico { font-size: 17px; }
 
 /* Volume dos sons: alto-falante (silencia) + barra. */
@@ -115,7 +122,9 @@ button.pf-foto:hover { transform: scale(1.02); }
 .pf-stat strong { font-size: 16px; font-weight: 700; }
 .pf-stat small { font-size: 15px; }
 button.pf-stat { cursor: pointer; }
-button.pf-stat:hover small { text-decoration: underline; }
+@media (hover: hover) {
+  button.pf-stat:hover small { text-decoration: underline; }
+}
 
 .pf-info { grid-area: info; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .pf-nome { font-size: 22px; font-weight: 700; letter-spacing: -.3px; overflow-wrap: anywhere; }
@@ -134,7 +143,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   background: var(--perola); border: 2px solid var(--wii-borda); color: var(--tinta);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.pf-acoes .btn-ghost:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-acoes .btn-ghost:hover { border-color: var(--wii); }
+}
 .pf-acoes .btn-dark { border: 2px solid transparent; }
 .view-usuario .pf-acoes { max-width: 320px; }
 
@@ -148,7 +159,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
   font-size: 13.5px; font-weight: 700; color: var(--tinta);
 }
-.pf-lista-btn:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-lista-btn:hover { border-color: var(--wii); }
+}
 .pf-lista-btn .ico { font-size: 18px; }
 .pf-lista-btn span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pf-lista-btn strong {
@@ -186,7 +199,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   border: 2px solid var(--wii-borda); background: var(--perola);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.pf-emblema.pf-emblema-todas:hover .pf-emblema-disco { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-emblema.pf-emblema-todas:hover .pf-emblema-disco { border-color: var(--wii); }
+}
 
 /* -------------------------------- As abas -------------------------------- */
 .pf-abas {
@@ -202,7 +217,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   color: var(--tinta-suave);
 }
 .pf-aba .ico { font-size: 18px; }
-.pf-aba:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-aba:hover { border-color: var(--wii); }
+}
 .pf-aba.ativa {
   color: var(--tinta); border-color: var(--wii);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau), 0 0 0 3px var(--wii-brilho);
@@ -218,7 +235,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   border: 2px solid var(--wii-borda); border-radius: 14px;
   box-shadow: inset 0 -3px 0 var(--perola-bloco);
 }
-.pf-grade .up-peca:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-grade .up-peca:hover { border-color: var(--wii); }
+}
 
 /* A estrela da favorita, no canto de cima à esquerda. */
 .pf-estrela {
@@ -243,7 +262,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 var(--perola-degrau);
   font-size: 15px; color: var(--tinta-suave);
 }
-.pf-desejo:hover { border-color: var(--wii); color: var(--tinta); }
+@media (hover: hover) {
+  .pf-desejo:hover { border-color: var(--wii); color: var(--tinta); }
+}
 .pf-desejo.ativo { color: #e0466e; border-color: #f1b3c4; }
 /* Na ficha da peça, o ♡ é um botão largo, com o texto ao lado. */
 .pf-desejo.largo {
@@ -364,7 +385,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   box-shadow: inset 0 -3px 0 var(--perola-bloco);
   transition: border-color .15s;
 }
-.pf-obra:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-obra:hover { border-color: var(--wii); }
+}
 .pf-obra-foto {
   position: relative; aspect-ratio: 3 / 4; overflow: hidden;
   background: var(--papel); display: grid; place-items: center;
@@ -377,14 +400,18 @@ button.pf-stat:hover small { text-decoration: underline; }
 /* A colagem tem formato próprio (4:5, 1:1, 9:16): inteira, no branco dela. */
 .pf-obra.colagem .pf-obra-foto { background: #fff; }
 .pf-obra.colagem .pf-obra-foto img { object-fit: contain; }
-.pf-obra:hover .pf-obra-foto img { transform: scale(1.03); }
+@media (hover: hover) {
+  .pf-obra:hover .pf-obra-foto img { transform: scale(1.03); }
+}
 
 /* O look solto: sem moldura, sem fundo, o boneco inteiro (3:5, o formato da
    miniatura) em pé na grade. */
 .pf-obra.solto { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
 .pf-obra.solto .pf-obra-foto { aspect-ratio: 3 / 5; background: none; overflow: visible; }
 .pf-obra.solto .pf-obra-foto img { object-fit: contain; transition: transform .2s; }
-.pf-obra.solto:hover .pf-obra-foto img { transform: translateY(-4px); }
+@media (hover: hover) {
+  .pf-obra.solto:hover .pf-obra-foto img { transform: translateY(-4px); }
+}
 .pf-obra.solto .pf-obra-resumo { border-radius: 14px; }
 .pf-etiqueta {
   position: absolute; right: 8px; top: 8px;
@@ -397,7 +424,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   background: rgba(0, 0, 0, .32); color: #fff; font-size: 15px; font-weight: 700;
   opacity: 0; transition: opacity .15s;
 }
-.pf-obra:hover .pf-obra-resumo { opacity: 1; }
+@media (hover: hover) {
+  .pf-obra:hover .pf-obra-resumo { opacity: 1; }
+}
 
 /* Amigos e pessoas: a cabeça de cada um, sem moldura, com o primeiro nome. */
 .pf-grade-pessoas { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 18px 10px; padding: 6px 0; }
@@ -405,7 +434,10 @@ button.pf-stat:hover small { text-decoration: underline; }
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   border: 0; background: none; padding: 0; min-width: 0;
 }
-.pf-amigo:hover .cabecinha, .pf-amigo:hover .pf-mais { transform: translateY(-2px); }
+@media (hover: hover) {
+  .pf-amigo:hover .cabecinha,
+  .pf-amigo:hover .pf-mais { transform: translateY(-2px); }
+}
 .pf-amigo small { font-size: 12px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-mais {
   width: 64px; height: 64px; border-radius: 50%;
@@ -430,7 +462,9 @@ button.pf-stat:hover small { text-decoration: underline; }
   background: var(--perola); border: 2px solid var(--wii-borda);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.pf-vazio .btn-ghost:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .pf-vazio .btn-ghost:hover { border-color: var(--wii); }
+}
 
 /* -------------------------------- Celular -------------------------------- */
 /* Como no app do Instagram: o retrato menor ao lado dos números empilhados,

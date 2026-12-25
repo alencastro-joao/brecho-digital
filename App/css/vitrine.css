@@ -24,7 +24,9 @@
   font-size: 12px; font-weight: 600; color: var(--tinta);
   box-shadow: var(--sombra); white-space: nowrap;
 }
-.btn-admin:hover { border-color: var(--tinta); transform: translateY(-1px); }
+@media (hover: hover) {
+  .btn-admin:hover { border-color: var(--tinta); transform: translateY(-1px); }
+}
 .btn-admin:active { transform: none; }
 
 /* Ficha de repor a loja: o ↻ com quantas sobram, ao lado dos resgates. */
@@ -100,12 +102,16 @@
   position: absolute; inset: 0; pointer-events: none;
   opacity: 0; transition: opacity .26s ease;
 }
-.item-roupa:hover .aura-cx,
 .item-roupa.segurando .aura-cx { opacity: 1; }
+@media (hover: hover) {
+  .item-roupa:hover .aura-cx { opacity: 1; }
+}
 .item-roupa .aura { inset: 0; }
 
 /* Parado no hover: mira mais fácil para clicar em "Pegar". */
-.item-roupa:hover .peca-flutua { animation-play-state: paused; }
+@media (hover: hover) {
+  .item-roupa:hover .peca-flutua { animation-play-state: paused; }
+}
 
 @keyframes peca-flutuar {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
@@ -124,12 +130,16 @@
 }
 /* Peça grande cresce menos no hover: 12% num casaco de 250px invadia a peça
    do lado. */
-.item-roupa:hover {
+@media (hover: hover) {
+  .item-roupa:hover {
   transform: rotate(var(--rot, 0deg)) scale(1.06);
+}
 }
 .item-roupa.arrastando { cursor: grabbing; }
 .item-roupa.arrastando .peca-flutua { animation-play-state: paused; }
-.item-roupa:hover img { filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .22)); }
+@media (hover: hover) {
+  .item-roupa:hover img { filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .22)); }
+}
 
 .item-tag .raridade { font-weight: 800; letter-spacing: .04em; }
 .item-tag {
@@ -138,8 +148,10 @@
   background: rgba(255, 255, 255, .9); border-radius: 20px; padding: 3px 9px;
   opacity: 0; transition: opacity .25s; pointer-events: none; white-space: nowrap;
 }
-.item-roupa:hover .item-tag,
 .item-roupa.segurando .item-tag { opacity: 1; }
+@media (hover: hover) {
+  .item-roupa:hover .item-tag { opacity: 1; }
+}
 
 .btn-pegar {
   margin-top: 10px; border: none;
@@ -149,8 +161,10 @@
   opacity: 0; transform: translateY(10px);
   transition: all .3s ease;
 }
-.btn-pegar:hover { background: #000; }
-.item-roupa:hover .btn-pegar { opacity: 1; transform: translateY(0); pointer-events: auto; }
+@media (hover: hover) {
+  .btn-pegar:hover { background: #000; }
+  .item-roupa:hover .btn-pegar { opacity: 1; transform: translateY(0); pointer-events: auto; }
+}
 
 /* Resgatada: a peça sai da arara. O cabide esvazia na frente de quem pegou, em
    vez de ficar com a roupa apagada ocupando lugar. Vem depois do :hover de
@@ -183,7 +197,9 @@
   border: 1px solid var(--linha); background: #fff;
   font-size: 10px; color: var(--tinta-suave);
 }
-.ficha-x:hover { border-color: var(--tinta); color: var(--tinta); }
+@media (hover: hover) {
+  .ficha-x:hover { border-color: var(--tinta); color: var(--tinta); }
+}
 /* O ♡ da wishlist, no canto oposto ao fechar (o botão é o de usuario.js). */
 .ficha-desejo { position: absolute; top: 4px; left: 4px; z-index: 2; }
 .ficha-desejo:empty { display: none; }

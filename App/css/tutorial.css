@@ -63,13 +63,18 @@ body.com-modal .intro { display: none; }
   background: var(--perola); border: 2px solid var(--wii-borda); color: var(--tinta);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.intro .btn-ghost:hover, .intro-min:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .intro .btn-ghost:hover,
+  .intro-min:hover { border-color: var(--wii); }
+}
 .intro .btn-dark {
   background: var(--brilho-topo), var(--wii); border: 2px solid var(--wii); color: #fff;
   text-shadow: 0 1px 1px rgba(0, 0, 0, .25);
   box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .16), 0 0 0 3px var(--wii-brilho);
 }
-.intro .btn-dark:hover { filter: brightness(1.05); }
+@media (hover: hover) {
+  .intro .btn-dark:hover { filter: brightness(1.05); }
+}
 .intro-min { border-radius: 10px; width: 34px; height: 30px; margin-right: 0; font-size: 18px; }
 
 /* Celular: logo acima da barra de telas (ou em cima, conforme a missão), e os

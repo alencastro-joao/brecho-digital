@@ -49,7 +49,9 @@ html body .troca-caixa { width: min(520px, 100%); max-height: min(92vh, 820px); 
 .troca-ferramentas .ordem-sentido { height: 34px; }
 .troca-opcao { position: relative; padding: 0; border: 0; background: none; border-radius: 14px; cursor: pointer; text-align: inherit; }
 .troca-opcao .troca-fig { height: 100%; transition: transform .12s, border-color .12s, background .12s; }
-.troca-opcao:hover .troca-fig { transform: translateY(-2px); }
+@media (hover: hover) {
+  .troca-opcao:hover .troca-fig { transform: translateY(-2px); }
+}
 /* Marcada: borda grossa escura, fundo tingido e um ✓ no canto. */
 .troca-opcao[aria-pressed="true"] .troca-fig {
   border: 3px solid var(--tinta); background: color-mix(in srgb, var(--tinta) 10%, var(--branco));
@@ -234,7 +236,9 @@ html body .troca-janela.troca-tela { padding: 0; place-items: stretch; backdrop-
   background: var(--wii); color: #fff; border: 2px solid var(--wii-borda); cursor: pointer;
   box-shadow: 0 2px 0 var(--wii-borda);
 }
-.troca-btn:hover { filter: brightness(1.08); }
+@media (hover: hover) {
+  .troca-btn:hover { filter: brightness(1.08); }
+}
 .pf-troca {
   position: absolute; z-index: 2; bottom: 5px; right: 5px;
   display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%;
@@ -314,7 +318,9 @@ html body .troca-janela.troca-tela { padding: 0; place-items: stretch; backdrop-
   border-radius: 18px; background: var(--branco); border: 2px solid var(--linha); box-shadow: 0 2px 0 var(--linha);
   font: inherit; color: var(--tinta); cursor: pointer; min-width: 0;
 }
-.troca-amigo:hover { border-color: var(--wii); transform: translateY(-2px); }
+@media (hover: hover) {
+  .troca-amigo:hover { border-color: var(--wii); transform: translateY(-2px); }
+}
 .troca-amigo strong { font-size: 15px; font-weight: 900; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .troca-amigo small { color: var(--tinta-suave); font-size: 12.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

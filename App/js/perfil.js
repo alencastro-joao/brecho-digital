@@ -22,7 +22,7 @@ import { abrirAssinaturas } from './assinaturas.js';
 import { abrirEnviarRoupa } from './enviar.js';
 import * as auth from './auth.js';
 import { cabeca, aparenciaAtual } from './avatar.js';
-import { miniaturaSoltaAtual, miniaturaSoltaPronta } from './render.js';
+import { miniaturaSoltaAtual, miniaturaSoltaPronta, miniaturaDaColagem } from './render.js';
 import { el, $, shuffle, toast } from './util.js';
 import { confirmar, pedirTexto } from './janela.js';
 import { volume, mudarVolume, tocar, VOLUME_PADRAO } from './sons.js';
@@ -257,7 +257,8 @@ function cartaoDaObra(item, abrir) {
   return cartaoDeObra({
     id: item.id,
     nome: item.nome,
-    thumb: look ? miniaturaSoltaPronta(item.camadas) || miniaturaSoltaAtual(item.camadas) : item.thumb,
+    thumb: look ? miniaturaSoltaPronta(item.camadas) || miniaturaSoltaAtual(item.camadas)
+      : item.tipo === 'colagem' ? miniaturaDaColagem(item) : item.thumb,
     solto: Boolean(look),
     tipo: item.tipo,
     selo: item.favorito ? ico('estrela-cheia') : item.publicado ? ico('publicar') : null,

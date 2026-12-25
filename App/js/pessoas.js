@@ -29,7 +29,7 @@ import * as db from './db.js';
 import { LIMITE_FAVORITOS } from './favoritos.js';
 import { roupasSorteadas } from './roupinhas.js';
 import { sementeDoTexto } from './util.js';
-import { miniaturaSoltaAtual } from './render.js';
+import { miniaturaSoltaAtual, miniaturaAtual, miniaturaDaColagem } from './render.js';
 import { meusLooks, minhasColagens, minhasRoupas } from './minhavitrine.js';
 
 // Id de conta real: 'u-' e 16 hexadecimais (contas.py). Os fictícios são
@@ -224,6 +224,7 @@ const obrasFavoritas = (tipo) => db.favoritos(tipo)
   .map(o => ({
     nome: o.nome || '',
     thumb: o.thumb || '',
+    fonte: o.thumb ? undefined : o,   // sem miniatura no save: desenha no envio
     pecas: [...new Set((o.camadas || o.itens || []).map(c => c.itemId).filter(Boolean))],
   }));
 
@@ -256,6 +257,7 @@ const fotoDoPerfil = () => ({
       nome: o.nome || '',
       criadoEm: o.criadoEm || '',
       thumb: o.thumb || '',
+      fonte: o.thumb ? undefined : o,
       pecas: [...new Set((o.itens || []).map(c => c.itemId).filter(Boolean))],
       favorito: Boolean(o.favorito),
     })),
@@ -268,15 +270,26 @@ const fotoDoPerfil = () => ({
 });
 
 // A foto com cada miniatura trocada pela impressão: é o que diz se algo mudou
-// sem carregar data URLs na comparação. O look desenhado depende do rosto,
-// que já está na foto (avatar).
+// sem carregar data URLs na comparação, e cada obra sem miniatura (fonte) pela
+// versão dela. O look desenhado depende do rosto, que já está na foto (avatar).
 const assinatura = (foto) => JSON.stringify(foto, (k, v) =>
-  k === 'thumb' && v ? impressao(v) : v);
+  k === 'thumb' && v ? impressao(v)
+    : k === 'fonte' && v ? `${v.id}|${v.editadoEm || v.criadoEm || ''}|${(v.camadas || v.itens || []).length}`
+      : v);
 
 // O look solto, sem fundo, com o personagem de agora (render.js).
 async function thumbDoLook(camadas) {
   if (!camadas.length) return '';
   try { return await miniaturaSoltaAtual(camadas); } catch { return ''; }
+}
+
+// A miniatura que o save não guarda (db.js, paraGravar), desenhada de novo como
+// era guardada: o look com fundo, a colagem pelos itens.
+async function thumbDaFonte(o) {
+  try {
+    if (o.camadas?.length) return await miniaturaAtual(o.camadas);
+    return await miniaturaDaColagem(o);
+  } catch { return ''; }
 }
 
 async function enviarPerfil() {
@@ -293,6 +306,13 @@ async function enviarPerfil() {
     for (const obra of foto.obras.looks) {
       obra.thumb = await thumbDoLook(obra.desenho);
       delete obra.desenho;
+    }
+    for (const obra of [...favoritos.looks, ...favoritos.colagens, ...foto.obras.colagens]) {
+      if (obra.fonte) {
+        obra.thumb = await thumbDaFonte(obra.fonte);
+        if (!obra.thumb && (obra.fonte.camadas?.length || obra.fonte.itens?.length)) faltou = true;
+      }
+      delete obra.fonte;
     }
     for (const obra of [...favoritos.looks, ...favoritos.colagens,
       ...foto.obras.looks, ...foto.obras.colagens]) {

@@ -204,7 +204,9 @@ html body .sidebar .sidebar-btn:active { transform: translateY(2px) scale(.94); 
     .st-hist-btn, .btn-meus, .modal-x, .ficha-x, .mp-ferr, .cat-btn, .pal-cat,
     .closet-paginas button, .pg-acoes button, .pg-abas button):active:not(:disabled),
   html body .sidebar .sidebar-btn:active { transform: none; }
-  .item-slot:hover .peca-caixa { transform: none; }
+  @media (hover: hover) {
+    .item-slot:hover .peca-caixa { transform: none; }
+  }
 }
 
 /* ----------------------- Guarda-roupa: rearrumando ----------------------- */

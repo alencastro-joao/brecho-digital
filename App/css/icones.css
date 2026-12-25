@@ -133,7 +133,8 @@ html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
   color: var(--tinta);
 }
-html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-btn,
+@media (hover: hover) {
+  html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-btn,
   .ordem-sentido, .btn-meus, .st-hist-btn, .pal-cat, .palette-ajustes, #board-ajustes,
   .closet-ajustes, .closet-voltar, .ficha-seta, .cat-btn, .closet-paginas button,
   .pg-acoes button, .pg-abas button):not(.escuro, .forte, .active, .ativa, .on, [aria-expanded="true"], #pg-salvar,
@@ -141,6 +142,7 @@ html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-
        #btn-compartilhar, #bd-compartilhar,
        .abertas .closet-ajustes, .abertas .palette-ajustes, .abertas #board-ajustes):hover:not(:disabled) {
   border-color: var(--wii);
+}
 }
 .btn-dark, .lb-btn.escuro, .acao-btn.forte, .mp-ferr.escuro {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .06) 48%, rgba(255, 255, 255, 0) 52%);
@@ -162,7 +164,9 @@ html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-
   background: var(--perola); border: 2px solid var(--wii-borda);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.criar-opcao:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .criar-opcao:hover { border-color: var(--wii); }
+}
 .criar-opcao:active { transform: translateY(1px); }
 .criar-opcao.ativa { border-color: var(--wii); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau), 0 0 0 3px var(--wii-brilho); }
 .criar-opcao .ico {
@@ -201,7 +205,9 @@ html body :is(.tool-btn, .bar-btn, .modal-x, .ficha-x, .mp-ferr, .lb-btn, .acao-
   background: var(--perola); border: 2px solid var(--wii-borda);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau);
 }
-.paleta-opcao:hover { border-color: var(--wii); }
+@media (hover: hover) {
+  .paleta-opcao:hover { border-color: var(--wii); }
+}
 .paleta-opcao.ativa { border-color: var(--wii); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--perola-degrau), 0 0 0 3px var(--wii-brilho); }
 .paleta-amostra {
   width: 34px; height: 34px; border-radius: 50%;

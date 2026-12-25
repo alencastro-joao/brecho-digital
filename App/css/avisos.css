@@ -10,7 +10,9 @@
   z-index: 700;
   transition: transform .2s, border-color .2s;
 }
-.avisos-btn:hover { transform: translateY(-1px); border-color: var(--wii-borda); }
+@media (hover: hover) {
+  .avisos-btn:hover { transform: translateY(-1px); border-color: var(--wii-borda); }
+}
 /* O Perfil não fica na barra de telas: é a cabeça do seu avatar, solta no
    canto, sem moldura, com o sino logo à esquerda (no celular, mais embaixo). */
 .app > .sidebar .sidebar-btn.perfil { display: none; }
@@ -25,7 +27,9 @@
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12));
   transition: transform .2s;
 }
-.perfil-atalho:hover { transform: translateY(-1px) scale(1.05); }
+@media (hover: hover) {
+  .perfil-atalho:hover { transform: translateY(-1px) scale(1.05); }
+}
 .perfil-atalho-inicial { font-size: 17px; font-weight: 800; color: var(--tinta); }
 .avisos-btn[aria-expanded="true"] { border-color: var(--tinta); }
 .avisos-btn svg {
@@ -74,7 +78,9 @@
 
 .avisos-botoes { display: flex; gap: 10px; }
 .avisos-botoes .link-btn { font-size: 11.5px; font-weight: 700; color: var(--tinta-suave); text-decoration: none; padding: 4px 9px; border-radius: 99px; background: var(--perola-painel); }
-.avisos-botoes .link-btn:hover { color: var(--tinta); }
+@media (hover: hover) {
+  .avisos-botoes .link-btn:hover { color: var(--tinta); }
+}
 .avisos-grupo { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-suave); padding: 12px 12px 4px; }
 .avisos-celular { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 18px 0; border-top: 1px solid var(--linha); }
 .avisos-celular:not(:has(:not([hidden]))) { display: none; }
@@ -92,10 +98,15 @@
 .aviso-item.troca { --cor: var(--wii); }
 .aviso-item.presente { --cor: #ff7a1a; }
 .aviso.novo { position: relative; background: color-mix(in srgb, var(--cor) 7%, var(--branco)); }
-.aviso.novo:hover { background: color-mix(in srgb, var(--cor) 16%, var(--branco)); }
+@media (hover: hover) {
+  .aviso.novo:hover { background: color-mix(in srgb, var(--cor) 16%, var(--branco)); }
+}
 .aviso-bolinha { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--cor); margin-right: 16px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor) 18%, transparent); }
 .aviso-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--tinta-suave); font-size: 13px; padding: 6px; opacity: 0; cursor: pointer; }
-.aviso-item:hover .aviso-x, .aviso-x:focus-visible { opacity: 1; }
+.aviso-x:focus-visible { opacity: 1; }
+@media (hover: hover) {
+  .aviso-item:hover .aviso-x { opacity: 1; }
+}
 @media (hover: none) { .aviso-x { opacity: .6; } }
 .aviso-acao { display: inline-block; margin-top: 6px; font-style: normal; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 99px; background: color-mix(in srgb, var(--cor) 12%, var(--branco)); color: var(--cor); }
 .avisos-lista { list-style: none; overflow-y: auto; padding: 0 8px 8px; display: flex; flex-direction: column; gap: 2px; }
@@ -104,7 +115,9 @@
   padding: 10px 12px; border: 0; border-radius: 14px;
   background: none; text-align: left; color: var(--tinta);
 }
-.aviso:hover { background: var(--perola-painel); }
+@media (hover: hover) {
+  .aviso:hover { background: var(--perola-painel); }
+}
 .aviso > .cabecinha { flex: none; }
 /* Texto e hora numa linha só, cortados em duas: a lista cabe mais avisos. */
 .aviso-texto {
@@ -173,14 +186,18 @@
     width: 44px; height: 44px;
     border-color: transparent; box-shadow: none;
   }
-  .avisos-btn:hover { transform: none; }
+  @media (hover: hover) {
+    .avisos-btn:hover { transform: none; }
+  }
   .avisos-btn svg { width: 23px; height: 23px; }
 
   .perfil-atalho {
     top: calc(14px + 22px - 40px + env(safe-area-inset-top)); right: 6px;
     width: 80px; height: 80px; box-shadow: none;
   }
-  .perfil-atalho:hover { transform: none; }
+  @media (hover: hover) {
+    .perfil-atalho:hover { transform: none; }
+  }
   .perfil-atalho-inicial { font-size: 22px; }
 
   .avisos-painel {

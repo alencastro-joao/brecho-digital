@@ -309,6 +309,20 @@ export async function miniaturaBoard(board) {
   catch { return canvas.toDataURL('image/jpeg', 0.7); }
 }
 
+// A miniatura da colagem que o save não guarda mais (db.js, paraGravar): dá
+// para desenhar de novo a partir dos itens. Desenhada uma vez por versão da
+// colagem e lembrada só na memória. Devolve a guardada, uma promessa ou ''.
+const colagensDesenhadas = new Map();
+export function miniaturaDaColagem(board) {
+  if (board.thumb) return board.thumb;
+  if (!board.itens?.length) return '';
+  const k = `${board.id}|${board.editadoEm || board.criadoEm || ''}`;
+  if (!colagensDesenhadas.has(k)) {
+    colagensDesenhadas.set(k, miniaturaBoard(board).catch((e) => { colagensDesenhadas.delete(k); throw e; }));
+  }
+  return colagensDesenhadas.get(k);
+}
+
 // Antes de desenhar texto no canvas, as fontes da colagem precisam ter
 // chegado: senão a etiqueta sai na fonte reserva do sistema.
 export async function fontesDaColagem(board) {
