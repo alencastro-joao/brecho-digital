@@ -40,6 +40,7 @@ from contas import ErroDeConta, TABELA, _dynamo, _pegar, _put, _transacao, pegar
 
 RARIDADES = tuple(estoque.LIMITES)
 MAX_OPCOES = 4
+NIVEL = 6                 # a troca libera neste nível (TROCAS.nivel em config.js)
 POR_DIA = 2               # peças recebidas por troca, por pessoa, por dia
 ABERTAS_ENVIADAS = 5
 ABERTAS_RECEBIDAS = 10
@@ -196,6 +197,10 @@ def propor(usuario, corpo):
         raise ValueError('não dá para trocar com você mesma')
     if not _amigas(eu, outra):
         raise ErroDeConta('Só dá para trocar com amigos: vocês dois precisam se seguir.', 403)
+    # O amigo também precisa ter chegado no nível da troca (João, 25/12/2026).
+    # Quem nunca publicou o nível (app antigo) ainda não conta.
+    if int((outra.get('perfil') or {}).get('nivel') or 0) < NIVEL:
+        raise ErroDeConta('Seu amigo ainda não chegou no nível %d, que libera a troca.' % NIVEL, 403)
 
     quero = corpo.get('quero') if isinstance(corpo.get('quero'), dict) else {}
     (qid, rar), = estoque._validar([quero])
