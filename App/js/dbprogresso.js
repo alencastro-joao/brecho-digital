@@ -150,12 +150,13 @@ export function progredirSemana(evento, delta = 1, chave = null) {
   virarASemanaSeNecessario();
   const s = state.semana;
   const missoes = MISSOES_SEMANA.filter(m => m.evento === evento);
-  if (!missoes.length) return;
-
+  // a chave (post curtido) conta uma vez por semana, mesmo sem missão semanal
+  // do evento: é o que impede curtir/descurtir para encher a diária
   if (chave != null) {
     if (s.curtidos.includes(chave)) return false;   // já contou nesta semana
     s.curtidos.push(chave);
   }
+  if (!missoes.length) return;
   for (const missao of missoes) {
     const antes = s.progresso[missao.id] ?? 0;
     if (antes >= missao.meta) continue;
