@@ -91,7 +91,7 @@ const premioNaSemana = () =>
 // O ícone de cada pedido, pelo evento que ele conta.
 const ICONE = {
   entrar: 'abrir', resgates: 'sacola', raras: 'brilho', looks: 'varinha',
-  publicar: 'camera', curtir: 'coracao', 'postar-colagem': 'quadro',
+  publicar: 'camera', curtir: 'coracao', 'postar-colagem': 'quadro', trocar: 'trocar',
 };
 
 // ------------------------------- Coleções ---------------------------------
@@ -430,7 +430,7 @@ function renderAbas() {
 // A tela onde cada missão do Diário e da Semana se faz (tocar no pedido leva até lá).
 const TELA_DO_EVENTO = {
   resgates: 'vitrine', raras: 'vitrine', looks: 'stylist', publicar: 'stylist',
-  'postar-colagem': 'board', curtir: 'social',
+  'postar-colagem': 'board', curtir: 'social', trocar: 'trocar',
 };
 
 function pedido(m, atual, { resgatada, fichas, resgatar }) {

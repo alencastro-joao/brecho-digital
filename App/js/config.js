@@ -1067,14 +1067,13 @@ export const MISSOES = [
 export const MARCOS_DIA = { fichasPorMissao: 2, carimbo: { missoes: 5, bau: 'incomum', xp: 40 } };
 
 // Missões da SEMANA: zeram na segunda-feira, à meia-noite. São as diárias em
-// dose maior. Curtir é provisória: a vaga é de "ativar um efeito de coleção",
-// que entra quando os atributos das roupinhas existirem.
+// dose maior, mais uma troca com um amigo (troca só abre no nível TROCAS.nivel).
 export const MISSOES_SEMANA = [
   { id: 'resgates', evento: 'resgates', nome: 'Garimpar 12 peças',           meta: 12, xp: 120 },
   { id: 'raras',    evento: 'raras',    nome: 'Garimpar 2 peças raras',      meta: 2,  xp: 100 },
-  { id: 'looks',    evento: 'looks',    nome: 'Montar 5 looks',              meta: 5,  xp: 100 },
   { id: 'publicar', evento: 'publicar', nome: 'Publicar 3 looks',            meta: 3,  xp: 100 },
-  { id: 'curtir',   evento: 'curtir',   nome: 'Curtir 10 looks de outras pessoas', meta: 10, xp: 80 },
+  { id: 'colagens', evento: 'postar-colagem', nome: 'Publicar 2 colagens',   meta: 2,  xp: 100 },
+  { id: 'trocar',   evento: 'trocar',   nome: 'Fazer 1 troca com um amigo',  meta: 1,  xp: 80 },
 ];
 
 // Cada missão da semana fechada paga 4 fichas na hora. As 5 feitas liberam o
