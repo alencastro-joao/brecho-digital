@@ -78,6 +78,8 @@ function bloqueio(peca, p) {
   if (!p?.real || !rar) return 'Essa peça não pode ser trocada';
   if (!(p.voceSegue && p.segueVoce)) return 'Só entre amigos (um segue o outro)';
   if (db.nivel() < TROCAS.nivel) return `Libera no nível ${TROCAS.nivel}`;
+  // O amigo também precisa ter chegado no nível (João, 25/12/2026).
+  if ((p.nivel ?? 0) < TROCAS.nivel) return `Seu amigo ainda não chegou no nível ${TROCAS.nivel}`;
   if (db.temPeca(peca.id)) return null;          // a ficha já diz que está no seu guarda-roupa
   if (!minhasParaOferecer(rar, p).length) return `Você não tem peça ${RARIDADE[rar].nome.toLowerCase()} para oferecer`;
   if (db.fichas() < custoDa(rar)) return `Faltam fichas (custa ${custoDa(rar)})`;

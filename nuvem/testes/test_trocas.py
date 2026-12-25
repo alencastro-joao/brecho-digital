@@ -72,7 +72,7 @@ class Base(unittest.TestCase):
         feito = estoque.levar([{'id': pid, 'raridade': rar, 'origem': 'vitrine'}], u)
         u['pecas'][pid] = {'id': pid, 'raridade': rar, 'numero': feito['numeros'][estoque.chave(pid, rar)]}
         ids = list(u['pecas'])
-        pessoas.atualizar_perfil(u['id'], {'guardaRoupa': ids,
+        pessoas.atualizar_perfil(u['id'], {'guardaRoupa': ids, 'nivel': u.get('nivel', 7),
                                            'raridades': ''.join(u['pecas'][i]['raridade'][0] for i in ids)})
         return u['pecas'][pid]
 
@@ -115,7 +115,7 @@ class Troca(Base):
             {'items': [{'id': p, 'raridade': 'rare'} for p in PECAS]}).encode())
         estoque._acervo.update(ids=None, em=0.0)
         self.dar(self.bia, 'jaqueta')
-        pessoas.atualizar_perfil(self.bia['id'], {'guardaRoupa': ['jaqueta']})   # app antigo
+        pessoas.atualizar_perfil(self.bia['id'], {'guardaRoupa': ['jaqueta'], 'nivel': 7})   # sem raridades
         bone = self.dar(self.ana, 'bone')
         self.assertEqual(self.propor(self.ana, self.bia, 'jaqueta', [bone])['estado'], 'aberta')
 
@@ -127,6 +127,13 @@ class Troca(Base):
         # Nível que não é número não entra.
         pessoas.atualizar_perfil(self.bia['id'], {'nivel': '9'})
         self.assertNotIn('nivel', pessoas.perfil_de(self.ana['id'], self.bia['id'], completo=False))
+
+    def test_amigo_abaixo_do_nivel_nao_recebe_proposta(self):
+        self.bia['nivel'] = 3
+        self.dar(self.bia, 'jaqueta')
+        bone = self.dar(self.ana, 'bone')
+        with self.assertRaises(contas.ErroDeConta):
+            self.propor(self.ana, self.bia, 'jaqueta', [bone])
 
     def test_so_entre_amigas(self):
         cris = self.conta('cris')
