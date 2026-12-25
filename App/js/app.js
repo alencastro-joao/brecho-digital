@@ -7,7 +7,6 @@
 
 import { tratarAssinaturaAntiga } from './assinaturas.js';
 import './cssinteiro.js';  // antes de tudo: CSS velho ou cortado no celular recarrega
-import './semhover.js';  // antes de tudo: o celular não fica com botão aceso
 import './icones.js';   // troca os <i data-i>/<i data-e> do HTML antes de tudo
 import { ADMIN, BAUS, aplicarPapel, liberarPraca } from './config.js';
 import * as auth from './auth.js';
@@ -92,6 +91,29 @@ async function entrar() {
   return { conta, nova };
 }
 
+// As telas montadas no boot (iniciar) já podem ser redesenhadas no lugar de
+// uma recarga quando o save muda em outro aparelho (db.onConflito).
+let telasMontadas = false;
+
+// O save de outro aparelho entrou no lugar do daqui sem recarregar a página.
+// Quem escuta db.onChange (nível, sino, tarefas, baús...) já se refez quando o
+// db trocou o save. O resto: a cor do site, a loja (como num dia novo, e sem as
+// posições arrastadas na tela do outro aparelho, como faz a abertura) e a tela
+// aberta, que entra de novo e se refaz do db.state. As outras telas se refazem
+// do mesmo jeito quando a pessoa entrar nelas (os aoEntrar... do roteador).
+function redesenharComOSaveNovo() {
+  db.esquecerPecas(catalogo.removidas);   // o que a abertura faz com o save que leu
+  numerarAntigas(db.state.inventario).then(n => { if (n) db.salvar(); });
+  montarPaleta();
+  db.virarODiaSeNecessario();
+  db.limparPosicoes();
+  montarVitrine();
+  atualizarBadge();
+  const view = viewAtual();
+  if (db.ferramentaLiberada(view)) irPara(view, paramAtual());
+  else irPara('vitrine');
+}
+
 // O presente de boas-vindas aparece no tutorial, que a conta nova sempre
 // começa: um baú para abrir, com as peças da mesma cor na frente
 // (anunciarPresente em js/tutorial.js). Aqui fica só a fala do dono da loja.
@@ -124,9 +146,23 @@ async function iniciar() {
   // peças, o save da nuvem para saber *quais* peças. Sincronizar depois de
   // montar seria desenhar o guarda-roupa errado e corrigir na frente da pessoa.
   // O save mudou em outro aparelho enquanto esta aba estava aberta: o db já
-  // trouxe o de lá, e recarregar é o jeito de nenhuma tela ficar desenhando o
-  // guarda-roupa velho. O aviso atravessa a recarga pelo sessionStorage.
+  // trouxe o de lá (db.state agora é ele). Com as telas montadas, redesenha sem
+  // recarregar a página (recarregar é a abertura inteira de novo, segundos de
+  // cabide): ver redesenharComOSaveNovo. Antes disso, no tutorial, com janela
+  // aberta ou se o redesenho falhar, recarrega como sempre foi, que é o jeito
+  // garantido de nenhuma tela ficar com o guarda-roupa velho. O aviso atravessa
+  // a recarga pelo sessionStorage.
   db.onConflito(({ perdeu }) => {
+    if (telasMontadas && !db.introAtiva() && !document.querySelector('.intro')
+        && !document.body.classList.contains('com-modal')) {
+      try {
+        redesenharComOSaveNovo();
+        if (perdeu) toast('Save trazido de outro aparelho. O que mudou aqui se perdeu.', 'aviso');
+        return;
+      } catch (err) {
+        console.warn('não consegui redesenhar com o save novo; recarregando.', err);
+      }
+    }
     try { sessionStorage.setItem(AVISO_DE_CONFLITO, perdeu ? 'perdeu' : 'trouxe'); } catch {}
     location.reload();
   });
@@ -224,6 +260,7 @@ async function iniciar() {
   iniciarRouter();
   montarPaineis();   // depois do router: as colunas já têm largura real
   splash(false);
+  telasMontadas = true;
 
   // Puxar para atualizar (js/puxar.js): relê o que pode ter mudado lá fora e
   // entra de novo na tela aberta, sem recarregar a página. O save de outro

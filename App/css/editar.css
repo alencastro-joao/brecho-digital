@@ -31,7 +31,9 @@ body.com-modal { overflow: hidden; }
   border: 1px solid var(--linha); background: #fff;
   font-size: 13px; color: var(--tinta-suave);
 }
-.modal-x:hover { border-color: var(--tinta); color: var(--tinta); }
+@media (hover: hover) {
+  .modal-x:hover { border-color: var(--tinta); color: var(--tinta); }
+}
 
 .mp-passo { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .mp-passo[hidden] { display: none; }
@@ -53,7 +55,9 @@ body.com-modal { overflow: hidden; }
 }
 .mp-aviso.alerta { color: #b26a00; font-weight: 600; }
 .modal-rodape .mp-apagar { color: #b3261e; border-color: #ecc8c4; }
-.modal-rodape .mp-apagar:hover:not(:disabled) { background: #b3261e; border-color: #b3261e; color: #fff; }
+@media (hover: hover) {
+  .modal-rodape .mp-apagar:hover:not(:disabled) { background: #b3261e; border-color: #b3261e; color: #fff; }
+}
 
 /* ------------------------------- Passo 1 -------------------------------- */
 .mp-colunas {
@@ -79,7 +83,10 @@ body.com-modal { overflow: hidden; }
   cursor: pointer; transition: border-color .2s, transform .2s;
   position: relative;
 }
-.mp-solta:hover, .mp-solta.sobre { border-color: var(--tinta); }
+.mp-solta.sobre { border-color: var(--tinta); }
+@media (hover: hover) {
+  .mp-solta:hover { border-color: var(--tinta); }
+}
 .mp-solta.sobre { transform: scale(1.01); }
 #mp-previa {
   display: block;
@@ -123,7 +130,9 @@ body.com-modal { overflow: hidden; }
   padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 600;
   color: var(--tinta); cursor: pointer; line-height: 1.2;
 }
-.mp-ferr:hover:not(:disabled) { border-color: var(--tinta); }
+@media (hover: hover) {
+  .mp-ferr:hover:not(:disabled) { border-color: var(--tinta); }
+}
 .mp-ferr:disabled { opacity: .4; cursor: default; }
 .mp-ferr.escuro { background: var(--tinta); border-color: var(--tinta); color: #fff; }
 #mp-girar-esq, #mp-girar-dir { font-size: 15px; padding: 4px 10px; }
@@ -154,7 +163,9 @@ body.com-modal { overflow: hidden; }
   border-radius: 20px; padding: 4px 11px;
   font-size: 11.5px; color: var(--tinta-suave);
 }
-.mp-marca-chip:hover { border-color: var(--tinta); color: var(--tinta); }
+@media (hover: hover) {
+  .mp-marca-chip:hover { border-color: var(--tinta); color: var(--tinta); }
+}
 .mp-marca-chip.ativa { background: var(--tinta); border-color: var(--tinta); color: #fff; }
 
 /* Cor: mesmo chip da marca, com a bolinha da cor quando ela é conhecida. */
@@ -187,7 +198,9 @@ body.com-modal { overflow: hidden; }
   font-size: 12.5px; text-align: left; color: var(--tinta);
   transition: border-color .18s, background .18s;
 }
-.mp-rar:hover { border-color: var(--perola-bloco); }
+@media (hover: hover) {
+  .mp-rar:hover { border-color: var(--perola-bloco); }
+}
 .mp-rar.ativa { border-color: var(--tinta); font-weight: 700; }
 .mp-rar-bolha {
   width: 14px; height: 14px; border-radius: 50%; flex: none;

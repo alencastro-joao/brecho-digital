@@ -331,6 +331,25 @@ const TETO_DISCO = 2000;
 let timerDisco = null;
 let pendenteDesde = 0;
 
+// O save que vai para o disco e para a nuvem leva só o que não dá para refazer.
+// A miniatura de um look com camadas, ou de uma colagem com itens, é desenhada
+// de novo na hora de mostrar (stylist.js, board.js, perfil.js, pessoas.js), e
+// era a maior parte do save de quem joga muito: base64 quase não comprime.
+// Na memória (state) ela continua enquanto a aba estiver aberta. Os posts do
+// feed guardam a delas: o look de origem pode ter sido apagado.
+const semMiniatura = (o, desenho) => {
+  if (!o?.thumb || !o[desenho]?.length) return o;
+  const { thumb, ...resto } = o;
+  return resto;
+};
+function paraGravar() {
+  return {
+    ...state,
+    looks: (state.looks || []).map(l => semMiniatura(l, 'camadas')),
+    boards: (state.boards || []).map(b => semMiniatura(b, 'itens')),
+  };
+}
+
 function gravarNoDisco() {
   clearTimeout(timerDisco);
   timerDisco = null;
@@ -338,14 +357,14 @@ function gravarNoDisco() {
   pendenteDesde = 0;
   if (!chave) return;
   try {
-    localStorage.setItem(chave, JSON.stringify(state));
+    localStorage.setItem(chave, JSON.stringify(paraGravar()));
   } catch (e) {
     // Quota estourada costuma ser culpa das miniaturas dos looks.
     console.warn('Não consegui salvar (quota?). Descartando miniaturas.', e);
     state.looks.forEach(l => delete l.thumb);
     state.boards.forEach(b => delete b.thumb);
     state.feed.forEach(p => { if (p.autor === state.usuario.id) delete p.thumb; });
-    try { localStorage.setItem(chave, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(chave, JSON.stringify(paraGravar())); } catch {}
   }
 }
 
@@ -464,7 +483,7 @@ async function enviar({ despedida = false } = {}) {
   sujo = false;
   clearTimeout(timerEnvio);
   const conta = chave;
-  const corpo = JSON.stringify({ estado: state, versao });
+  const corpo = JSON.stringify({ estado: paraGravar(), versao });
   marcarEnviado(conta, state.atualizadoEm);
   enviando = fetch('/api/estado', {
     method: 'PUT', credentials: 'include',
@@ -539,7 +558,8 @@ function agendarDeNovo() {
 }
 
 // A nuvem andou sem esta aba. Nada mais sobe com a base velha: o save de lá
-// entra no lugar do daqui, e quem escuta `onConflito` (o app) recarrega a tela.
+// entra no lugar do daqui, e quem escuta `onConflito` (o app) redesenha as telas
+// (ou recarrega a página, quando redesenhar não é seguro).
 // Sem fusão, de propósito — fundir dois guarda-roupas divergentes dá um
 // terceiro que não é o de ninguém. Perder os segundos desta aba é melhor do que
 // perder a tarde do outro aparelho.

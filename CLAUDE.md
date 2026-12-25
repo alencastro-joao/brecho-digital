@@ -65,4 +65,6 @@ save; `acervo.py`/`esteira.py` peças do admin; `feed.py`, `pessoas.py`,
 - Push direto no `main` é barrado: abra PR e faça merge pelo GitHub. O merge no
   `main` publica sozinho na AWS (`.github/workflows/publicar.yml`), só a parte
   que mudou. O João autorizou publicar sempre que estiver testado, sem perguntar.
+- Regra de CSS com `:hover` vai dentro de `@media (hover: hover)` (no celular o
+  hover gruda no último toque; o antigo `semhover.js` saiu).
 - CSS/JS sobem com `no-cache`: a mudança aparece na hora, sem invalidar CloudFront.

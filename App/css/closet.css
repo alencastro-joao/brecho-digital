@@ -17,7 +17,9 @@
   display: grid; place-items: center;
   transition: all .2s;
 }
-.cat-btn:hover { background: var(--perola-painel); transform: scale(1.06); }
+@media (hover: hover) {
+  .cat-btn:hover { background: var(--perola-painel); transform: scale(1.06); }
+}
 .cat-btn.active { background: var(--perola-painel); border-color: var(--linha); }
 .cat-qtd {
   position: absolute; right: 2px; bottom: 2px;
@@ -65,7 +67,9 @@
 }
 .item-slot .peca-caixa { inset: 13px; }
 .item-slot img { pointer-events: none; }
-.item-slot:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+@media (hover: hover) {
+  .item-slot:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+}
 .item-slot.arrastando { opacity: .35; cursor: grabbing; }
 .item-slot.alvo { border-style: dashed; transform: scale(1.04); }
 .item-slot.vazio {

@@ -63,7 +63,9 @@
   display: grid; place-items: center;
   transition: transform .18s, box-shadow .18s;
 }
-.vs-slot:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+@media (hover: hover) {
+  .vs-slot:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+}
 .vs-slot.vazio { border-style: dashed; border-color: var(--wii-borda); background: var(--papel); }
 .vs-slot.selecionado { box-shadow: 0 0 0 2px var(--branco), 0 0 0 4px var(--tinta); }
 .vs-slot svg { width: 100%; height: 100%; display: block; }
@@ -168,7 +170,9 @@
   display: flex; align-items: center; gap: 4px;
   transition: all .18s;
 }
-.vs-aba:hover { border-color: var(--tinta); }
+@media (hover: hover) {
+  .vs-aba:hover { border-color: var(--tinta); }
+}
 .vs-aba.ativa { background: var(--tinta); border-color: var(--tinta); color: #fff; }
 .vs-aba b { font-weight: 800; }
 
@@ -190,7 +194,9 @@
   display: grid; place-items: center;
   transition: transform .18s, box-shadow .18s;
 }
-.vs-item:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+@media (hover: hover) {
+  .vs-item:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+}
 .vs-item svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 .vs-item.selecionado { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
 
@@ -240,14 +246,18 @@
   display: grid; place-items: center;
   transition: border-color .18s, background .18s;
 }
-.vs-pag-seta:hover:not(:disabled) { border-color: var(--tinta); }
+@media (hover: hover) {
+  .vs-pag-seta:hover:not(:disabled) { border-color: var(--tinta); }
+}
 .vs-pag-pontos { flex: 1; display: flex; justify-content: center; gap: 6px; }
 .vs-pag-ponto {
   width: 8px; height: 8px; padding: 0; border-radius: 50%;
   border: 1px solid var(--wii-borda); background: transparent;
   transition: background .18s, border-color .18s, transform .18s;
 }
-.vs-pag-ponto:hover { transform: scale(1.3); }
+@media (hover: hover) {
+  .vs-pag-ponto:hover { transform: scale(1.3); }
+}
 .vs-pag-ponto.ativa { background: var(--tinta); border-color: var(--tinta); }
 .vs-pag-conta {
   flex: none; font-size: 11px; font-weight: 700; color: var(--tinta-suave);

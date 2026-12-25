@@ -47,7 +47,9 @@
 }
 .pg-swatch.redonda { width: 32px; height: 32px; border-radius: 50%; border-color: rgba(0, 0, 0, .12); }
 .pg-swatch.igual { border: 2px dashed var(--tinta); }   /* "igual ao cabelo" */
-.pg-swatch:hover { transform: translateY(-2px); }
+@media (hover: hover) {
+  .pg-swatch:hover { transform: translateY(-2px); }
+}
 .pg-swatch.ativa {
   box-shadow: 0 0 0 2px var(--branco), 0 0 0 4px var(--tinta);
 }
@@ -60,7 +62,9 @@
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   transition: border-color .15s, transform .15s;
 }
-.pg-corte:hover { transform: translateY(-2px); }
+@media (hover: hover) {
+  .pg-corte:hover { transform: translateY(-2px); }
+}
 .pg-corte.ativa { border-color: var(--tinta); }
 .pg-corte small {
   font-size: 9px; color: var(--tinta-suave); line-height: 1.15;
