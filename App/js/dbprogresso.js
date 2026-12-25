@@ -4,7 +4,7 @@
 
 import { hojeISO } from './util.js';
 import {
-  PREMIOS_DE_NIVEL, premioDoNivel, MISSOES, INTRO, MISSOES_SEMANA, PREMIO_SEMANA, MARCOS_DIA,
+  PREMIOS_DE_NIVEL, premioDoNivel, MISSOES, INTRO, MISSOES_SEMANA, TROCAS, PREMIO_SEMANA, MARCOS_DIA,
   MARCOS_SEMANA, BAU_ESPECIAL, EVENTOS, premioDoBau, nivelPorXP, progressoDoNivel, nivelDaFerramenta,
 } from './config.js';
 import {
@@ -167,6 +167,14 @@ export function progredirSemana(evento, delta = 1, chave = null) {
   }
 }
 
+// A missão de troca da semana só vale para quem já pode trocar e tem um amigo
+// que também pode (pessoas.js registra quem sabe disso; db não importa
+// pessoas.js). Já feita, ela fica, para o resgate não sumir.
+let amigoParaTrocar = () => null;
+export const registrarAmigoParaTrocar = (fn) => { amigoParaTrocar = fn; };
+export const missoesDaSemanaAtivas = () => MISSOES_SEMANA.filter(m => m.evento !== 'trocar'
+  || semanalCompleta(m.id) || (nivel() >= TROCAS.nivel && amigoParaTrocar() === true));
+
 export const progressoSemanal = (id) => state.semana.progresso[id] ?? 0;
 
 export const semanalCompleta = (id) =>
@@ -174,7 +182,7 @@ export const semanalCompleta = (id) =>
 
 export const semanalResgatada = (id) => Boolean(state.semana.resgatadas?.includes(id));
 export const semanaisParaResgatar = () =>
-  MISSOES_SEMANA.filter(m => semanalCompleta(m.id) && !semanalResgatada(m.id)).length;
+  missoesDaSemanaAtivas().filter(m => semanalCompleta(m.id) && !semanalResgatada(m.id)).length;
 
 export function resgatarSemanal(id) {
   virarASemanaSeNecessario();
@@ -185,9 +193,9 @@ export function resgatarSemanal(id) {
   return MARCOS_SEMANA.fichasPorMissao;
 }
 
-export const semanaCompleta = () => MISSOES_SEMANA.every(m => semanalResgatada(m.id));
+export const semanaCompleta = () => missoesDaSemanaAtivas().every(m => semanalResgatada(m.id));
 
-export const semanaisFeitas = () => MISSOES_SEMANA.filter(m => semanalCompleta(m.id)).length;
+export const semanaisFeitas = () => missoesDaSemanaAtivas().filter(m => semanalCompleta(m.id)).length;
 
 // Carimbo da semana: as 5 missões feitas, um toque carimba, guarda o baú épico
 // e conta para o baú mensal.
@@ -369,7 +377,7 @@ export const novidadesDoDia = () => [
   bauDosDiasPronto() && `bau-dias:${state.semana.data}`,
 ].filter(Boolean);
 export const novidadesDaSemana = () => [
-  ...MISSOES_SEMANA.filter(m => semanalCompleta(m.id) && !semanalResgatada(m.id)).map(m => `semanal:${state.semana.data}:${m.id}`),
+  ...missoesDaSemanaAtivas().filter(m => semanalCompleta(m.id) && !semanalResgatada(m.id)).map(m => `semanal:${state.semana.data}:${m.id}`),
   carimboDaSemanaPronto() && `carimbo-semana:${state.semana.data}`,
   bauEspecialPronto() && `bau-semanal:${state.stats.semanasCompletas ?? 0}`,
 ].filter(Boolean);

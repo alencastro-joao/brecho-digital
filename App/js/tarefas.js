@@ -11,7 +11,7 @@
 // paga); os prêmios dos marcos esperam um toque para sair.
 
 import {
-  MISSOES, MISSOES_SEMANA, MARCOS_DIA, MARCOS_SEMANA, PREMIO_SEMANA, BAU_ESPECIAL, FICHAS, premioDoBau, faixasDeTroca,
+  MISSOES, MARCOS_DIA, MARCOS_SEMANA, PREMIO_SEMANA, BAU_ESPECIAL, FICHAS, premioDoBau, faixasDeTroca,
   RARIDADE, escalaGrade, BAUS, iconeDoBau, CHANCE_NO_BAU, PREMIOS_DE_NIVEL, MURAL, logoDaColecao,
 } from './config.js';
 import { catalogo, itensDaLoja, item as pecaDoCatalogo, nomeDaPeca } from './catalog.js';
@@ -422,7 +422,7 @@ function renderAbas() {
     }, ico('alfinete'), 'Mural', el('small', {}, String(noMural))),
     botao('hoje', 'Diário', db.missoesFeitas(), MISSOES.length, db.naoVistas(db.novidadesDoDia()).length > 0,
       `Zeram em ${formatarContagem(msAteMeiaNoite())}`),
-    botao('semana', 'Semana', db.semanaisFeitas(), MISSOES_SEMANA.length, db.naoVistas(db.novidadesDaSemana()).length > 0,
+    botao('semana', 'Semana', db.semanaisFeitas(), db.missoesDaSemanaAtivas().length, db.naoVistas(db.novidadesDaSemana()).length > 0,
       `Zeram em ${formatarDias(msAteSegunda())}`));
 }
 
@@ -495,7 +495,7 @@ function resgatarDia() {
 // -------------------------------- Semana ----------------------------------
 function renderSemana() {
   $('#tf-lista').replaceChildren(
-    ...MISSOES_SEMANA.map(m => pedido(m, db.progressoSemanal(m.id), { resgatada: db.semanalResgatada(m.id), fichas: MARCOS_SEMANA.fichasPorMissao, resgatar: db.resgatarSemanal })));
+    ...db.missoesDaSemanaAtivas().map(m => pedido(m, db.progressoSemanal(m.id), { resgatada: db.semanalResgatada(m.id), fichas: MARCOS_SEMANA.fichasPorMissao, resgatar: db.resgatarSemanal })));
 
   let rodape = [];
   if (db.carimboDaSemanaPronto()) {

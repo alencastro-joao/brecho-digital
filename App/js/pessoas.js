@@ -158,6 +158,8 @@ export function temAmigoParaTrocar() {
     seguem.has(id) && (perfilDe(id)?.nivel ?? 0) >= TROCAS.nivel);
 }
 
+db.registrarAmigoParaTrocar(temAmigoParaTrocar);
+
 export function aoLerSeguidores(fn) {
   leitoresDeSeguidores.add(fn);
   if (ultimosSeguidores) fn(ultimosSeguidores);
